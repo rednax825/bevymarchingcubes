@@ -1,6 +1,6 @@
-mod render_pipeline;
+mod render_plugin;
 
-use crate::render_pipeline::RenderPipelinePlugin;
+use crate::render_plugin::RenderPlugin;
 use bevy::prelude::*;
 
 #[derive(States, Default, Clone, Eq, PartialEq, Debug, Hash)]
@@ -14,6 +14,6 @@ pub struct GamePlugin;
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
         app.init_state::<GameState>()
-            .add_plugins(RenderPipelinePlugin);
+            .add_plugins(RenderPlugin);
     }
 }
